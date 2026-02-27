@@ -43,10 +43,10 @@ def format_poly_with_fractions(coeffs):
     return result.strip()
 
 if __name__ == "__main__":
-    print("=== Chapitre 4 : Interpolation ===")
+    print("\n\t=== Chapitre 4 : Interpolation ===")
 
     while True:
-        print("Choisissez une méthode :")
+        print("\n\nChoisissez une méthode :")
         print("1 - Lagrange")
         print("2 - Newton")
         print("3 - Moindres carrés")

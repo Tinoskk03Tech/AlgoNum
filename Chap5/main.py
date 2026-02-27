@@ -31,10 +31,10 @@ def compare_all_methods():
     print("-" * 100)
 
 if __name__ == "__main__":
-    print("=== Chapitre 5 : Équations différentielles ===")
+    print("\n\t=== Chapitre 5 : Équations différentielles ===")
 
     while True:
-        print("\nChoisissez une méthode :")
+        print("\n\nChoisissez une méthode :")
         print("1 - Euler")
         print("2 - Heun (RK2)")
         print("3 - Point milieu (RK2)")

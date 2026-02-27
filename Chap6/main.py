@@ -8,10 +8,10 @@ def f(x):
     return math.sin(x)
 
 if __name__ == "__main__":
-    print("=== Chapitre 6 : Intégration numérique ===")
+    print("\n\t=== Chapitre 6 : Intégration numérique ===")
 
     while True:
-        print("Choisissez une méthode :")
+        print("\n\nChoisissez une méthode :")
         print("1 - Rectangles")
         print("2 - Trapèze")
         print("3 - Simpson 1/3")

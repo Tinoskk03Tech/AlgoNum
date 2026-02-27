@@ -14,8 +14,9 @@ def methode_crout(A):
 
     for j in range(n):
         for i in range(j, n):
-            L[i][j] = A[i][j] - sum(L[i][k]*U[k][j] for k in range(j))
-        for i in range(j+1, n):
-            U[i][j] = (A[j][i] - sum(L[j][k]*U[k][i] for k in range(j))) / L[j][j]
+            L[i][j] = A[i][j] - sum(L[i][k] * U[k][j] for k in range(j))
+        for i in range(j + 1, n):
+            # Dans Crout, on remplit U[j][i] (colonne i de la ligne j)
+            U[j][i] = (A[j][i] - sum(L[j][k] * U[k][i] for k in range(j))) / L[j][j]
 
     return L, U
