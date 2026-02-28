@@ -53,6 +53,8 @@ def solve_cholesky(A, b, decomposition_func):
     1. Résout Ly = b (descente)
     2. Résout L^T x = y (remontée avec matrice transposée)
     Retourne la solution X comme liste de floats.
+
+    Lève ValueError si la décomposition échoue (matrice non SPD).
     """
     try:
         L = decomposition_func(A)
@@ -65,3 +67,24 @@ def solve_cholesky(A, b, decomposition_func):
     except ValueError as e:
         # Si la matrice n'est pas symétrique définie positive
         raise ValueError(f"Cholesky impossible : {e}")
+
+
+def is_symmetric(A, tol=0):
+    """Retourne True si A est symétrique (A[i][j] == A[j][i])."""
+    n = len(A)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if abs(A[i][j] - A[j][i]) > tol:
+                return False
+    return True
+
+
+def is_diagonally_dominant(A):
+    """Vérifie si la matrice est strictement diagonalement dominante par lignes."""
+    n = len(A)
+    for i in range(n):
+        diag = abs(A[i][i])
+        off = sum(abs(A[i][j]) for j in range(n) if j != i)
+        if diag < off:
+            return False
+    return True
